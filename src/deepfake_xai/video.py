@@ -28,7 +28,7 @@ def read_frame_at(path, seconds):
     """Return the frame shown at 'seconds', as an RGB image."""
 
     info = get_video_info(path)
-    index = int(seconds * info["fps"])
+    index = round(seconds * info["fps"])
 
     if seconds < 0 or index >= info["frame_count"]:
         raise ValueError(
